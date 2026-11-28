@@ -7,7 +7,7 @@
 <meta name="description" content="Custom hand-airbrushed t-shirts for kids and adults. Names, stock designs and quote shirts, painted in Cookeville, TN and shipped to your door.">
 <meta property="og:title" content="Get Your Custom Hand Painted T-Shirt">
 <meta property="og:description" content="Hand-airbrushed names, designs and quotes. $20 + shipping.">
-<meta property="og:image" content="images/banner.jpg">
+<meta property="og:image" content="images/banner.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -76,7 +76,7 @@
   .opts{display:flex;flex-wrap:wrap;gap:8px}
   .opt{border:2px solid var(--line);background:transparent;color:var(--text);border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
   .opt.on{border-color:var(--yellow);background:rgba(255,230,0,.08)}
-  .swatch{width:52px;height:52px;border-radius:50%;border:3px solid transparent;cursor:pointer;position:relative}
+  .swatch{width:52px;height:52px;border-radius:50%;border:3px solid transparent;cursor:pointer;position:relative;padding:0}
   .swatch.on{border-color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 18px currentColor}
   .swatch span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
   .swatches{gap:28px 14px;padding-bottom:20px}
@@ -138,7 +138,7 @@
       <div class="badge">About <b>7 days</b> to your door</div>
     </div>
     <div class="banner">
-      <img src="images/banner.jpg" alt="AirbrushTeeShirt.com banner" onerror="this.outerHTML='<div class=&quot;ph&quot;>Add your banner photo here: images/banner.jpg</div>'">
+      <img src="images/banner.png" alt="Hand-painted white T-shirt with vivid airbrush sunset and sailboat artwork">
     </div>
   </div>
 </section>
@@ -330,7 +330,11 @@ document.querySelectorAll(".opts[data-key]").forEach(group=>{
 });
 function setOpt(key,v){
   state[key]=v;
-  document.querySelectorAll(`.opts[data-key="${key}"] .opt`).forEach(o=>o.classList.toggle("on",o.dataset.v===v));
+  document.querySelectorAll(`.opts[data-key="${key}"] .opt`).forEach(o=>{
+    const selected=o.dataset.v===v;
+    o.classList.toggle("on",selected);
+    o.setAttribute("aria-pressed",String(selected));
+  });
   if(key==="who") renderSizes();
   if(key==="type") document.getElementById("ideaStep").classList.toggle("hidden",v!=="Stock Design");
   update();
@@ -339,18 +343,26 @@ function pickStart(type){ setOpt("type",type); document.getElementById("order").
 
 function renderSizes(){
   const box=document.getElementById("sizes"); state.size="";
-  box.innerHTML=SIZES[state.who].map(s=>`<button class="opt" data-v="${s}">${s}</button>`).join("");
+    box.innerHTML=SIZES[state.who].map(s=>`<button type="button" class="opt" data-v="${s}" aria-pressed="false">${s}</button>`).join("");
 }
+document.getElementById("sizes").addEventListener("click",e=>{
+  const button=e.target.closest(".opt");
+  if(button) setOpt("size",button.dataset.v);
+});
 
 // colors
 const cbox=document.getElementById("colors");
-cbox.innerHTML=Object.entries(COLORS).map(([n,c])=>`<div class="swatch" data-c="${n}" style="background:${c};color:${c}"><span>${n}</span></div>`).join("");
+cbox.innerHTML=Object.entries(COLORS).map(([n,c])=>`<button type="button" class="swatch" data-c="${n}" aria-label="Choose ${n}" aria-pressed="false" style="background:${c};color:${c}"><span aria-hidden="true">${n}</span></button>`).join("");
 cbox.addEventListener("click",e=>{
   const s=e.target.closest(".swatch"); if(!s) return;
   const n=s.dataset.c, i=state.colors.indexOf(n);
   if(i>-1) state.colors.splice(i,1);
   else { if(state.colors.length===2) state.colors.shift(); state.colors.push(n); }
-  cbox.querySelectorAll(".swatch").forEach(x=>x.classList.toggle("on",state.colors.includes(x.dataset.c)));
+  cbox.querySelectorAll(".swatch").forEach(x=>{
+    const selected=state.colors.includes(x.dataset.c);
+    x.classList.toggle("on",selected);
+    x.setAttribute("aria-pressed",String(selected));
+  });
   update();
 });
 
