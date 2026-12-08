@@ -232,6 +232,7 @@
       <div class="preview" id="preview"><div class="pv" id="pv">YOUR NAME</div></div>
 
       <div class="summary" id="summary"></div>
+      <div class="summary hidden" id="stripeLines"></div>
 
       <button class="btn" id="checkout" disabled style="width:100%">Checkout · $28</button>
       <p class="checkout-note" id="note">Finish the steps above to check out.</p>
@@ -380,18 +381,28 @@ function update(){
     `<div><span>Shirt</span><span>$20</span></div><div><span>Shipping</span><span>$8</span></div><div class="total"><span>Total</span><span>$28</span></div>`;
 
   const ready = state.who && state.type && state.side && words && wordCount<=2 && state.font && state.colors.length===2 && state.size && (state.type!=="Stock Design"||idea);
+  const lines=stripeLines(words,idea);
+  const sl=document.getElementById("stripeLines");
+  sl.classList.toggle("hidden",!ready);
+  sl.innerHTML = `<div style="margin-bottom:8px;font-weight:600">On the checkout page, type these in the 3 boxes:</div>` +
+    lines.map(([k,v])=>`<div><span>${k}</span><span>${escapeHtml(v)}</span></div>`).join("");
   const btn=document.getElementById("checkout");
   btn.disabled=!ready;
   document.getElementById("note").textContent = ready
-    ? "Your choices get copied. On the next page, paste them into the order fields and add your shipping address."
+    ? "Your choices are also copied, so you can paste them. Then add your shipping address and pay."
     : "Finish the steps above to check out.";
+}
+function stripeLines(words,idea){
+  return [["1. Children or adult + size",`${state.who} ${state.size}`],
+    ["2. Style, lettering, front or back",`${state.type}${idea?" ("+idea+")":""}, ${state.font}, ${state.side}`],
+    ["3. Your words + 2 colors",`${words}, ${state.colors.join(" + ")}`]];
 }
 function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 document.getElementById("checkout").addEventListener("click",async()=>{
   const words=document.getElementById("words").value.trim();
   const idea=document.getElementById("idea").value.trim();
-  const text=`${state.who} ${state.size} | ${state.type}${idea?": "+idea:""} | ${state.side} | "${words}" | ${state.font} | ${state.colors.join(" + ")}`;
+  const text=stripeLines(words,idea).map(([k,v])=>v).join("\n");
   try{ await navigator.clipboard.writeText(text); }catch(e){}
   // order code rides along to Stripe so it shows on the payment in the dashboard
   const ref=[state.who,state.size,state.type,state.side,words,state.font,...state.colors].join("_").replace(/[^A-Za-z0-9_-]/g,"-").slice(0,200);
