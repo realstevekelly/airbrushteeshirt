@@ -78,8 +78,8 @@
   .opt.on{border-color:var(--yellow);background:rgba(255,230,0,.08)}
   .swatch{width:52px;height:52px;border-radius:50%;border:3px solid transparent;cursor:pointer;position:relative;padding:0}
   .swatch.on{border-color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 18px currentColor}
-  .swatch span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
-  .swatches{gap:28px 14px;padding-bottom:20px}
+  .swatch span{position:absolute;top:54px;left:50%;transform:translateX(-50%);width:72px;font-size:11px;line-height:1.15;text-align:center;color:var(--muted)}
+  .swatches{gap:40px 14px;padding-bottom:30px}
   input[type=text],textarea{width:100%;background:#0f0f13;border:2px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:12px 14px}
   input[type=text]:focus,textarea:focus{outline:none;border-color:var(--blue)}
   .hint{color:var(--muted);font-size:13px;margin-top:6px}
@@ -305,7 +305,7 @@
 
 <script>
 const STRIPE_LINK = "https://buy.stripe.com/00wfZicT14V96qXdp893y01";
-const COLORS = {Violet:"#a259ff",Raspberry:"#e3256b",Pink:"#ff2fa6",Yellow:"#ffe600",Blue:"#21d4fd",Orange:"#ff8a00",Green:"#39ff6a",Red:"#ff2d2d"};
+const COLORS = {Violet:"#a259ff","Fluorescent Violet":"#c51bff",Raspberry:"#e3256b",Pink:"#ff2fa6",Yellow:"#ffe600",Blue:"#21d4fd",Orange:"#ff8a00",Green:"#39ff6a",Red:"#ff2d2d"};
 const SIZES = {Children:["2-4","6-8","10-12","14-16"],Adult:["S","M","L","XL","2X"]};
 const FONTS = {Print:"Inter, sans-serif;font-weight:800",Script:"'Permanent Marker', cursive",Scratch:"'Permanent Marker', cursive;font-style:italic;letter-spacing:2px",Block:"Bungee, sans-serif"};
 const state = {who:"",type:"",side:"",font:"",size:"",colors:[]};
