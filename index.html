@@ -196,13 +196,21 @@
       </div>
 
       <div class="step">
-        <div class="step-label"><span class="num">3</span>Your words <small style="color:var(--muted);font-weight:400">(one or two)</small></div>
+        <div class="step-label"><span class="num">3</span>Front or back?</div>
+        <div class="opts" data-key="side">
+          <button class="opt" data-v="Front">Front</button>
+          <button class="opt" data-v="Back">Back</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-label"><span class="num">4</span>Your words <small style="color:var(--muted);font-weight:400">(one or two)</small></div>
         <input type="text" id="words" maxlength="24" placeholder="Example: JAXON">
         <div class="hint" id="wordHint">Keep it to one or two words.</div>
       </div>
 
       <div class="step">
-        <div class="step-label"><span class="num">4</span>Lettering</div>
+        <div class="step-label"><span class="num">5</span>Lettering</div>
         <div class="opts" data-key="font">
           <button class="opt" data-v="Print">Print</button>
           <button class="opt" data-v="Script">Script</button>
@@ -212,12 +220,12 @@
       </div>
 
       <div class="step">
-        <div class="step-label"><span class="num">5</span>Pick two fluorescent colors</div>
+        <div class="step-label"><span class="num">6</span>Pick two fluorescent colors</div>
         <div class="opts swatches" id="colors"></div>
       </div>
 
       <div class="step">
-        <div class="step-label"><span class="num">6</span>Size <small style="color:var(--muted);font-weight:400">(white tee)</small></div>
+        <div class="step-label"><span class="num">7</span>Size <small style="color:var(--muted);font-weight:400">(white tee)</small></div>
         <div class="opts" data-key="size" id="sizes"><span class="hint">Pick children or adult first.</span></div>
       </div>
 
@@ -300,7 +308,7 @@ const STRIPE_LINK = "https://buy.stripe.com/00wfZicT14V96qXdp893y01";
 const COLORS = {Violet:"#a259ff",Raspberry:"#e3256b",Pink:"#ff2fa6",Yellow:"#ffe600",Blue:"#21d4fd",Orange:"#ff8a00",Green:"#39ff6a",Red:"#ff2d2d"};
 const SIZES = {Children:["2-4","6-8","10-12","14-16"],Adult:["S","M","L","XL","2X"]};
 const FONTS = {Print:"Inter, sans-serif;font-weight:800",Script:"'Permanent Marker', cursive",Scratch:"'Permanent Marker', cursive;font-style:italic;letter-spacing:2px",Block:"Bungee, sans-serif"};
-const state = {who:"",type:"",font:"",size:"",colors:[]};
+const state = {who:"",type:"",side:"",font:"",size:"",colors:[]};
 
 // option buttons
 document.querySelectorAll(".opts[data-key]").forEach(group=>{
@@ -365,12 +373,13 @@ function update(){
 
   const rows=[["For",state.who],["Style",state.type],
     ...(state.type==="Stock Design"?[["Design",idea]]:[]),
+    ["Side",state.side],
     ["Words",words],["Lettering",state.font],["Colors",state.colors.join(" + ")],["Size",state.size]];
   document.getElementById("summary").innerHTML =
     rows.map(([k,v])=>`<div><span>${k}</span><span>${v?escapeHtml(v):"—"}</span></div>`).join("") +
     `<div><span>Shirt</span><span>$20</span></div><div><span>Shipping</span><span>$8</span></div><div class="total"><span>Total</span><span>$28</span></div>`;
 
-  const ready = state.who && state.type && words && wordCount<=2 && state.font && state.colors.length===2 && state.size && (state.type!=="Stock Design"||idea);
+  const ready = state.who && state.type && state.side && words && wordCount<=2 && state.font && state.colors.length===2 && state.size && (state.type!=="Stock Design"||idea);
   const btn=document.getElementById("checkout");
   btn.disabled=!ready;
   document.getElementById("note").textContent = ready
@@ -382,10 +391,10 @@ function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">
 document.getElementById("checkout").addEventListener("click",async()=>{
   const words=document.getElementById("words").value.trim();
   const idea=document.getElementById("idea").value.trim();
-  const text=`${state.who} ${state.size} | ${state.type}${idea?": "+idea:""} | "${words}" | ${state.font} | ${state.colors.join(" + ")}`;
+  const text=`${state.who} ${state.size} | ${state.type}${idea?": "+idea:""} | ${state.side} | "${words}" | ${state.font} | ${state.colors.join(" + ")}`;
   try{ await navigator.clipboard.writeText(text); }catch(e){}
   // order code rides along to Stripe so it shows on the payment in the dashboard
-  const ref=[state.who,state.size,state.type,words,state.font,...state.colors].join("_").replace(/[^A-Za-z0-9_-]/g,"-").slice(0,200);
+  const ref=[state.who,state.size,state.type,state.side,words,state.font,...state.colors].join("_").replace(/[^A-Za-z0-9_-]/g,"-").slice(0,200);
   window.location.href = `${STRIPE_LINK}?client_reference_id=${encodeURIComponent(ref)}`;
 });
 
