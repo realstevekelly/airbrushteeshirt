@@ -6,7 +6,7 @@
 <title>AirbrushTeeShirt.com | Custom Hand Painted T-Shirts</title>
 <meta name="description" content="Custom hand-airbrushed t-shirts for children and adults. Names and stock designs, painted in Cookeville, TN and shipped to your door.">
 <meta property="og:title" content="Get Your Custom Hand Painted T-Shirt">
-<meta property="og:description" content="Hand-airbrushed names and designs. $20 + shipping.">
+<meta property="og:description" content="Hand-airbrushed names and designs. $25, free shipping through Dec 17.">
 <meta property="og:image" content="images/banner.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,7 +139,7 @@
     <p>Real airbrush. Real paint. Your name, your design, your words. Painted by hand and shipped to your door.</p>
     <a href="#order" class="btn">Build My Shirt →</a>
     <div class="badges">
-      <div class="badge"><b>$20</b> + $8 shipping</div>
+      <div class="badge"><b>$25</b> · Free shipping thru Dec 17</div>
       <div class="badge">Children &amp; Adults</div>
       <div class="badge">About <b>7 days</b> to your door</div>
     </div>
@@ -157,13 +157,13 @@
         <div class="icon">✍️</div>
         <h3>Custom Names</h3>
         <p>Your name or a nickname, one or two words, in the lettering style you choose.</p>
-        <div class="price">$20</div>
+        <div class="price">$25</div>
       </button>
       <button class="card c2" onclick="pickStart('Stock Design')">
         <div class="icon">🌅</div>
         <h3>Stock Designs</h3>
         <p>A little cartoon animal, a sunset, an object, plus a name. Tell me what you're picturing.</p>
-        <div class="price">$20</div>
+        <div class="price">$25</div>
       </button>
     </div>
   </div>
@@ -237,7 +237,7 @@
       <div class="summary" id="summary"></div>
       <div class="summary hidden" id="stripeLines"></div>
 
-      <button class="btn" id="checkout" disabled style="width:100%">Checkout · $28</button>
+      <button class="btn" id="checkout" disabled style="width:100%">Checkout · $25</button>
       <p class="checkout-note" id="note">Finish the steps above to check out.</p>
     </div>
   </div>
@@ -295,7 +295,7 @@
   <div class="spray" style="width:360px;height:360px;background:var(--violet);top:0;left:50%;transform:translateX(-50%)"></div>
   <div class="wrap">
     <h2>Wear Something<br>Nobody Else Has</h2>
-    <p class="lead" style="margin:12px auto 26px">$20 + $8 shipping. Painted by hand.</p>
+    <p class="lead" style="margin:12px auto 26px">$25 a shirt. Free shipping through Dec 17. Painted by hand.</p>
     <a href="#order" class="btn">Build My Shirt →</a>
   </div>
 </section>
@@ -381,7 +381,7 @@ function update(){
     ["Words",words],["Lettering",state.font],["Colors",state.colors.join(" + ")],["Size",state.size]];
   document.getElementById("summary").innerHTML =
     rows.map(([k,v])=>`<div><span>${k}</span><span>${v?escapeHtml(v):"—"}</span></div>`).join("") +
-    `<div><span>Shirt</span><span>$20</span></div><div><span>Shipping</span><span>$8</span></div><div class="total"><span>Total</span><span>$28</span></div>`;
+    `<div><span>Shirt</span><span>$25</span></div><div><span>Shipping</span><span>Free thru Dec 17</span></div><div class="total"><span>Total</span><span>$25</span></div>`;
 
   const ready = state.who && state.type && state.side && words && wordCount<=2 && state.font && state.colors.length===2 && state.size && (state.type!=="Stock Design"||idea);
   const lines=stripeLines(words,idea);
